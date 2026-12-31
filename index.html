@@ -1,56 +1,181 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VEXORA | Produtos digitais</title>
-<style>
-:root{--purple:#7044e8;--deep:#28145d;--ink:#191526;--muted:#716c80;--bg:#faf9ff;--line:#eee9fa}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--bg)}
-header{display:flex;justify-content:space-between;align-items:center;padding:20px 8%;background:#fff;border-bottom:1px solid var(--line)}
-.logo{font-size:25px;font-weight:800;letter-spacing:2px;color:var(--deep)}
-nav{display:flex;gap:22px}nav a{font-size:14px;font-weight:600;color:#514b60;text-decoration:none}
-.hero{padding:75px 8%;text-align:center;background:linear-gradient(125deg,#f0eaff,#fff 68%)}
-.tag{display:inline-block;padding:8px 14px;border-radius:30px;background:#eee7ff;color:var(--deep);font-size:12px;font-weight:700;letter-spacing:.7px}
-h1{margin:20px 0 14px;font-size:clamp(36px,6vw,60px);line-height:1.05;letter-spacing:-2px}
-.hero p,.section-subtitle{max-width:640px;margin:auto;color:var(--muted);font-size:17px;line-height:1.7}
-section{padding:58px 8%}.section-title{text-align:center;font-size:30px;margin:0 0 30px}
-.banner-preview{padding-top:28px;padding-bottom:0}.banner-preview img{display:block;width:100%;max-width:1120px;height:auto;margin:auto;border-radius:20px;box-shadow:0 18px 50px #24104430}
-.section-subtitle{margin:-16px auto 30px;text-align:center;font-size:15px}
-.product-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(230px,.75fr);gap:22px;max-width:940px;margin:auto;align-items:stretch}
-.product-card{padding:26px;border:1px solid var(--line);border-radius:22px;background:#fff;box-shadow:0 14px 38px #35205c0d}
-.card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
-.card-label,.coming-label{color:var(--purple);font-size:11px;font-weight:800;letter-spacing:1px}
-.card-icon{color:var(--purple);font-size:23px}
-.mini-cover{min-height:180px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;border-radius:16px;color:#fff;background:linear-gradient(135deg,#211044,#7044e8)}
-.mini-cover span,.mini-cover small{font-size:10px;font-weight:700;letter-spacing:2px}.mini-cover strong{font-size:44px;line-height:.9;letter-spacing:-2px}
-.card-content h3,.coming-card h3{margin:20px 0 8px;font-size:24px}
-.card-content p,.coming-card p,.detail-box p{color:var(--muted);line-height:1.65}
-ul{padding-left:20px;color:#514b60;line-height:1.8}
-.btn{display:inline-block;margin-top:18px;padding:14px 22px;border-radius:12px;color:#fff;background:var(--purple);text-decoration:none;font-weight:700}
-.btn:hover{background:var(--deep)}
-.coming-card{display:flex;flex-direction:column;justify-content:center;background:linear-gradient(155deg,#fff,#f5f0ff)}
-.coming-icon{width:54px;height:54px;display:grid;place-items:center;border-radius:16px;color:var(--purple);background:#eee7ff;font-size:28px}
-.coming-label{margin-top:22px}.coming-card h3{margin-top:10px}
-.coming-note{display:inline-block;align-self:flex-start;margin-top:12px;padding:8px 12px;border-radius:20px;color:var(--deep);background:#eee7ff;font-size:12px;font-weight:700}
-.detail-box{max-width:940px;margin:auto;padding:34px;background:#fff;border:1px solid var(--line);border-radius:20px}
-.detail-box h3{margin-top:0;font-size:25px}
-.notice{margin-top:24px;padding:15px 17px;border-radius:12px;color:#51406f;background:#f1ecff;font-size:13px;line-height:1.6}
-footer{padding:28px 8%;text-align:center;color:#8a8594;background:#fff;border-top:1px solid var(--line);font-size:12px}
-@media(max-width:700px){header{padding:18px 5%}nav{gap:12px}nav a{font-size:12px}.hero,section{padding-left:5%;padding-right:5%}.product-grid{grid-template-columns:1fr}.banner-preview img{border-radius:12px}.product-card,.detail-box{padding:22px}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VEXORA | Produtos digitais</title>
+  <meta name="description" content="Conheça os projetos e produtos digitais da VEXORA.">
+  <style>
+    :root {
+      --bg: #090914;
+      --panel: #141426;
+      --panel2: #1a1932;
+      --text: #f7f5ff;
+      --muted: #b9b5cf;
+      --purple: #9b5cff;
+      --pink: #ed62d3;
+      --line: rgba(190, 160, 255, .18);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 0%, rgba(116, 56, 210, .22), transparent 32rem),
+        radial-gradient(circle at 90% 20%, rgba(220, 65, 180, .12), transparent 28rem),
+        var(--bg);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1100px, 92%); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 5;
+      background: rgba(9, 9, 20, .88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      min-height: 70px; display: flex; align-items: center;
+      justify-content: space-between; gap: 20px;
+    }
+    .logo { font-size: 1.45rem; font-weight: 900; letter-spacing: 3px; }
+    .logo span { color: var(--pink); }
+    .navlinks { display: flex; gap: 22px; color: var(--muted); font-size: .94rem; }
+    .navlinks a:hover { color: white; }
+    .hero { padding: 76px 0 48px; text-align: center; }
+    .eyebrow {
+      display: inline-block; padding: 7px 13px; border: 1px solid var(--line);
+      border-radius: 99px; color: #d7baff; background: rgba(155,92,255,.1);
+      font-size: .78rem; font-weight: 700; letter-spacing: 1.2px;
+    }
+    h1 { font-size: clamp(2.5rem, 7vw, 4.8rem); line-height: 1.05; margin: 20px 0 14px; }
+    .gradient { background: linear-gradient(90deg, #b68aff, #f17bdc); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero p { color: var(--muted); max-width: 650px; margin: 0 auto 25px; font-size: 1.08rem; }
+    .button {
+      display: inline-block; padding: 12px 20px; border-radius: 12px;
+      background: linear-gradient(100deg, var(--purple), #c34ed1);
+      color: white; font-weight: 800; box-shadow: 0 8px 30px rgba(155,92,255,.22);
+    }
+    section { padding: 42px 0; }
+    .section-title { font-size: clamp(1.8rem, 4vw, 2.5rem); margin: 0 0 8px; }
+    .section-sub { color: var(--muted); margin: 0 0 25px; }
+    .product {
+      display: grid; grid-template-columns: 1.05fr .95fr; gap: 28px;
+      align-items: center; padding: 24px; border-radius: 24px;
+      border: 1px solid var(--line);
+      background: linear-gradient(135deg, rgba(30,25,57,.96), rgba(16,16,31,.96));
+      box-shadow: 0 18px 60px rgba(0,0,0,.24);
+    }
+    .product img { width: 100%; display: block; border-radius: 16px; border: 1px solid var(--line); }
+    .tag { color: #e3caff; font-size: .76rem; font-weight: 800; letter-spacing: 1.3px; }
+    h2 { line-height: 1.2; }
+    .product h2 { font-size: clamp(1.8rem, 4vw, 2.7rem); margin: 8px 0 12px; }
+    .product p { color: var(--muted); }
+    .list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0; list-style: none; margin: 20px 0; }
+    .list li { padding: 11px 12px; border: 1px solid var(--line); border-radius: 11px; background: rgba(255,255,255,.025); font-size: .92rem; }
+    .list li::before { content: "✦"; color: #c28aff; margin-right: 8px; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 17px; padding: 20px; }
+    .card .icon { font-size: 1.5rem; }
+    .card h3 { margin: 9px 0 5px; }
+    .card p { color: var(--muted); margin: 0; font-size: .94rem; }
+    .notice {
+      margin-top: 22px; padding: 17px 19px; border-radius: 14px;
+      border: 1px solid rgba(237,98,211,.25); background: rgba(237,98,211,.07);
+      color: #e6d9f5;
+    }
+    .notice strong { color: #fff; }
+    .faq { display: grid; gap: 12px; max-width: 800px; }
+    details { padding: 16px 18px; border: 1px solid var(--line); border-radius: 13px; background: var(--panel); }
+    summary { cursor: pointer; font-weight: 700; }
+    details p { color: var(--muted); margin-bottom: 0; }
+    footer { margin-top: 35px; padding: 25px 0; border-top: 1px solid var(--line); color: var(--muted); text-align: center; font-size: .9rem; }
+    @media (max-width: 760px) {
+      .nav { min-height: 62px; }
+      .navlinks { gap: 12px; font-size: .82rem; }
+      .product { grid-template-columns: 1fr; padding: 16px; }
+      .cards { grid-template-columns: 1fr; }
+      .list { grid-template-columns: 1fr; }
+      .hero { padding-top: 55px; }
+    }
+    @media (max-width: 420px) { .navlinks a:nth-child(2) { display: none; } }
+  </style>
 </head>
 <body>
-<header id="topo"><div class="logo">VEXORA</div><nav><a href="#inicio">Início</a><a href="#produto">Produtos</a><a href="#detalhes">Detalhes</a></nav></header>
-<main>
-<div class="hero" id="inicio"><span class="tag">PRODUTOS DIGITAIS</span><h1>Ideias melhores.<br>Possibilidades maiores.</h1><p>Recursos digitais para ajudar você a explorar a criatividade, organizar ideias e descobrir novas possibilidades com inteligência artificial.</p></div>
-<section class="banner-preview" aria-label="Capa do VEXORA AI PACK"><img src="vexora-ai-pack.png" alt="Capa de apresentação do VEXORA AI PACK"></section>
-<section id="produto">
-<h2 class="section-title">Explore nossos produtos</h2><p class="section-subtitle">Recursos digitais para transformar ideias em projetos.</p>
-<div class="product-grid">
-<article class="product-card"><div class="card-top"><span class="card-label">PRODUTO EM DESTAQUE</span><span class="card-icon">✦</span></div><div class="mini-cover"><span>VEXORA</span><strong>AI<br>PACK</strong><small>PROMPTS PARA IA</small></div><div class="card-content"><h3>VEXORA AI PACK</h3><p>Uma coleção de prompts para explorar ideias com inteligência artificial.</p><ul><li>100 prompts para ChatGPT</li><li>50 prompts para imagens</li><li>30 prompts para vídeos</li><li>20 prompts para pequenos negócios</li><li>Guia de utilização</li></ul><a class="btn" href="#detalhes">Ver informações</a></div></article>
-<article class="product-card coming-card"><div class="coming-icon">✧</div><span class="coming-label">EM PLANEJAMENTO</span><h3>Novos recursos digitais</h3><p>Novas coleções e materiais poderão ser apresentados aqui futuramente.</p><span class="coming-note">Novidades em breve</span></article>
-</div></section>
-<section id="detalhes"><h2 class="section-title">Conheça o VEXORA AI PACK</h2><div class="detail-box"><h3>O que você encontra no pacote?</h3><p>Uma coleção de sugestões prontas para ajudar a começar conversas com ferramentas de IA, explorar ideias visuais e planejar conteúdos.</p><ul><li><strong>ChatGPT:</strong> ideias para estudo, criatividade e organização.</li><li><strong>Imagens:</strong> sugestões para criar conceitos e cenas visuais.</li><li><strong>Vídeos:</strong> ideias de cenas e roteiros curtos.</li><li><strong>Pequenos negócios:</strong> sugestões de conteúdo e divulgação.</li><li><strong>Guia:</strong> orientações básicas para adaptar os prompts.</li></ul><div class="notice"><strong>Aviso:</strong> esta é uma prévia demonstrativa. Checkout, pagamentos e entrega automática ainda não estão ativados. Nenhuma compra pode ser realizada por este site.</div><a class="btn" href="#topo">Voltar ao início</a></div></section>
-</main><footer>© 2026 VEXORA · Tecnologia que transforma ideias.</footer>
-</body></html>
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="#inicio">VEXORA<span>.</span></a>
+      <nav class="navlinks" aria-label="Navegação principal">
+        <a href="#produtos">Produtos</a>
+        <a href="#detalhes">Detalhes</a>
+        <a href="#duvidas">Dúvidas</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero wrap">
+      <span class="eyebrow">IDEIAS DIGITAIS • NOVAS POSSIBILIDADES</span>
+      <h1>Crie mais. <span class="gradient">Vá além.</span></h1>
+      <p>A VEXORA reúne ideias e recursos digitais pensados para ajudar você a explorar a criatividade e usar ferramentas de inteligência artificial.</p>
+      <a class="button" href="#produtos">Explorar projetos</a>
+    </section>
+
+    <section class="wrap" id="produtos">
+      <h2 class="section-title">Explore nossos produtos</h2>
+      <p class="section-sub">Conheça o projeto que estamos preparando.</p>
+      <article class="product">
+        <div>
+          <img src="vexora-ai-pack.png" alt="Capa do projeto VEXORA AI PACK" onerror="this.style.display='none'">
+        </div>
+        <div>
+          <span class="tag">PROJETO EM DESENVOLVIMENTO</span>
+          <h2>VEXORA <span class="gradient">AI PACK</span></h2>
+          <p>Uma coleção planejada de prompts e orientações para ajudar a criar textos, imagens e vídeos com ferramentas de inteligência artificial.</p>
+          <ul class="list">
+            <li>100 prompts para ChatGPT</li>
+            <li>50 prompts para imagens</li>
+            <li>30 prompts para vídeos</li>
+            <li>20 prompts para pequenos negócios</li>
+            <li>Guia de utilização</li>
+          </ul>
+          <a class="button" href="#detalhes">Ver informações</a>
+        </div>
+      </article>
+      <div class="cards" style="margin-top:18px">
+        <article class="card"><div class="icon">✧</div><h3>Novos recursos digitais</h3><p>Novas ideias e materiais estão sendo planejados para o futuro.</p></article>
+        <article class="card"><div class="icon">✦</div><h3>Foco na criatividade</h3><p>Conteúdos pensados para inspirar projetos e facilitar o começo.</p></article>
+        <article class="card"><div class="icon">◈</div><h3>Visual simples</h3><p>Informações organizadas para você encontrar o que procura.</p></article>
+      </div>
+    </section>
+
+    <section class="wrap" id="detalhes">
+      <h2 class="section-title">Sobre o VEXORA AI PACK</h2>
+      <p class="section-sub">Veja o que está previsto para este projeto.</p>
+      <div class="cards">
+        <article class="card"><div class="icon">💬</div><h3>Prompts de texto</h3><p>Ideias para estudos, organização, escrita e tarefas do dia a dia.</p></article>
+        <article class="card"><div class="icon">🎨</div><h3>Prompts de imagem</h3><p>Inspirações para criar conceitos visuais e explorar estilos diferentes.</p></article>
+        <article class="card"><div class="icon">🎬</div><h3>Prompts de vídeo</h3><p>Ideias de cenas, histórias e roteiros para projetos audiovisuais.</p></article>
+      </div>
+      <div class="notice">
+        <strong>Aviso:</strong> esta página é uma prévia do projeto. O conteúdo ainda está em desenvolvimento. Compras, pagamentos e entrega automática não estão disponíveis neste site.
+      </div>
+    </section>
+
+    <section class="wrap" id="duvidas">
+      <h2 class="section-title">Dúvidas frequentes</h2>
+      <div class="faq">
+        <details><summary>O VEXORA AI PACK já está disponível?</summary><p>Ainda não. O projeto está em desenvolvimento e esta página serve apenas para apresentar a ideia.</p></details>
+        <details><summary>Posso comprar pelo site?</summary><p>Não. Não existe checkout ou sistema de pagamento ativo nesta página.</p></details>
+        <details><summary>O que são prompts?</summary><p>São instruções ou comandos escritos para orientar uma ferramenta de inteligência artificial a realizar uma tarefa.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">© 2026 VEXORA. Projeto em desenvolvimento.</div>
+  </footer>
+</body>
+</html>
